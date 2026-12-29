@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Someone Special ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background: linear-gradient(135deg, #16080e, #401020, #16080e);
+            color: white;
+            text-align: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            padding: 80px 20px;
+        }
+
+        .heart {
+            font-size: 65px;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        h1 {
+            font-size: 42px;
+            color: #ffb6c9;
+            margin: 25px 0;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #f8dce5;
+        }
+
+        button {
+            background: #e84370;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 30px;
+        }
+
+        button:hover {
+            background: #ff668d;
+            transform: scale(1.05);
+        }
+
+        .letter {
+            display: none;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 35px;
+            animation: fadeIn 1s ease;
+        }
+
+        .letter h2 {
+            color: #ffb6c9;
+            margin-bottom: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer {
+            margin-top: 55px;
+            color: #d9a8b8;
+            font-size: 14px;
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -30px;
+            animation: floatUp 7s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="heart">❤️</div>
+
+        <h1>Hey, Beautiful!</h1>
+
+        <p>
+            I made something special for you.
+            There are some feelings I want to share,
+            and I hope this little website makes you smile.
+        </p>
+
+        <button onclick="showLetter()">
+            Open My Heart ❤️
+        </button>
+
+        <div class="letter" id="loveLetter">
+
+            <h2>My Dearest Love ❤️</h2>
+
+            <p>
+                I don't know where to begin, but I want you to know
+                that you are someone truly special to me.
+                <br><br>
+
+                Every time I think about you, I find another reason
+                to smile. Your presence makes my days brighter,
+                and even the smallest moments become beautiful
+                when you are part of them.
+                <br><br>
+
+                I may not always find the perfect words to express
+                my feelings, but I hope you can understand how
+                much you mean to me.
+                <br><br>
+
+                Thank you for being you.
+                You are a beautiful part of my world.
+                <br><br>
+
+                With all my love,
+                <br>
+                <strong>Your Name ❤️</strong>
+            </p>
+
+        </div>
+
+        <div class="footer">
+            Made with love, just for you ❤️
+        </div>
+
+    </div>
+
+    <script>
+        function showLetter() {
+            document.getElementById("loveLetter").style.display = "block";
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+
+            heart.className = "floating-heart";
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (15 + Math.random() * 20) + "px";
+            heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        setInterval(createHeart, 700);
+    </script>
+
+</body>
+</html>
